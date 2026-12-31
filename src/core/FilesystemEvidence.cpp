@@ -257,9 +257,11 @@ std::shared_ptr<FilesystemEvidence> IaitoCore::openSessionFilesystemEvidence(
             return {};
         }
         QList<FilesystemEvidence::SessionImage::Mount> mounts;
+        const auto *fs = core->fs;
+        const auto *roots = fs ? fs->roots : nullptr;
         RListIter *iter;
         RFSRoot *root;
-        IaitoRListForeach(core->fs->roots, iter, RFSRoot, root)
+        IaitoRListForeach(roots, iter, RFSRoot, root)
         {
             const QByteArray filesystem(root->p->meta.name);
             if (filesystem == "r2" || filesystem == "posix" || filesystem == "io"
